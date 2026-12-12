@@ -1,0 +1,8 @@
+{
+  "name": "my-life-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private PWA for Jinelis: static app + two serverless functions",
+  "engines": { "node": ">=18" },
+  "dependencies": { "web-push": "^3.6.7" }
+}
