@@ -134,7 +134,7 @@
     }
     overlay = el('div', { id: 'mlos-auth', style: 'position:fixed;inset:0;z-index:99999;background:#f6f0e4;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Jost,system-ui,sans-serif;color:#3b2a20;overflow:auto' },
       el('div', { style: 'width:100%;max-width:360px;text-align:center' },
-        el('img', { src: '/icons/icon-192.png', width: 84, height: 84, alt: '', style: 'border-radius:20px;box-shadow:0 6px 20px rgba(59,42,32,.25)' }),
+        el('img', { src: '/icon-192.png', width: 84, height: 84, alt: '', style: 'border-radius:20px;box-shadow:0 6px 20px rgba(59,42,32,.25)' }),
         el('h1', { style: 'font:600 34px "Cormorant Garamond",Georgia,serif;margin:14px 0 2px' }, 'My Life OS'),
         el('p', { style: 'margin:0 0 20px;color:#b8975a;letter-spacing:.14em;font-size:12px;text-transform:uppercase' }, 'Private sign-in'),
         el('div', { style: 'text-align:left;background:#fffaf1;border:1px solid #e5d9c3;border-radius:16px;padding:20px' }, body)));
@@ -291,7 +291,7 @@
       var d = tmin(e.time) - nm, k = e.id + ':' + e.date + ':' + e.time;
       if (d > 0 && d <= o.lead && !out[k]) {
         out[k] = today;
-        reg().then(function (r) { r.showNotification('Coming up in ' + d + ' min', { body: e.title, icon: '/icons/icon-192.png', tag: k, data: { url: '/' } }); }).catch(function () {});
+        reg().then(function (r) { r.showNotification('Coming up in ' + d + ' min', { body: e.title, icon: '/icon-192.png', tag: k, data: { url: '/' } }); }).catch(function () {});
       }
     });
     try { LS.setItem('mlos-notified', JSON.stringify(out)); } catch (e) {}
@@ -332,7 +332,7 @@
           n.on ? h('button', { class: 'btn g', onclick: async function () { await disableReminders(); out.textContent = 'Reminders are off.'; } }, 'Turn off') : null,
           h('button', { class: 'btn g', onclick: async function () {
             if (!('Notification' in window) || Notification.permission !== 'granted') { out.textContent = 'Turn on reminders first.'; return; }
-            (await reg()).showNotification('My Life OS', { body: 'Test notification: it works.', icon: '/icons/icon-192.png' });
+            (await reg()).showNotification('My Life OS', { body: 'Test notification: it works.', icon: '/icon-192.png' });
           } }, 'Send test')),
         out,
         h('p', { class: 'mut' }, 'Status: ' + (n.on ? (n.push ? 'on, including when the app is closed' : 'on while the app is open') : 'off') + '. On iPhone and iPad, notifications only work after the app is installed to the Home Screen (iOS/iPadOS 16.4 or later).'))
